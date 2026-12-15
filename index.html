@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>DragonScape Idle — XP to Next Level</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#142238;--line:#30445f;--text:#edf4ff;--muted:#a9bad0;--gold:#f0bd62;--green:#64d6a0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#203650,#0b1220 62%);color:var(--text);font:16px/1.5 system-ui,Segoe UI,sans-serif;display:grid;place-items:center;padding:22px}
+main{width:min(100%,620px)}
+header{text-align:center;margin-bottom:24px}
+.eyebrow{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:.76rem;font-weight:800}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:9px 0}
+header p{color:var(--muted);margin:0}
+.panel{background:linear-gradient(145deg,#172943,#101a2a);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,5vw,32px);box-shadow:0 18px 50px #0005}
+label{display:block;color:var(--muted);font-weight:650;margin-bottom:9px}
+select{width:100%;padding:15px 14px;border-radius:12px;border:1px solid #49617f;background:#0b1728;color:var(--text);font:inherit;font-size:1.08rem;outline-offset:3px}
+.result{margin-top:24px;padding:23px 18px;border-radius:15px;background:#0b1728;border:1px solid #30445f;text-align:center}
+.small{color:var(--muted);font-size:.9rem}
+.big{font-size:clamp(2.5rem,10vw,4.2rem);font-weight:850;letter-spacing:-.04em;color:var(--gold);line-height:1.12;margin:7px 0}
+.next{font-size:1.05rem;font-weight:750}
+footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:17px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">DragonScape Idle</div>
+<h1>XP to Next Level</h1>
+<p>Choose your current level to see exactly how much XP the next level requires.</p>
+</header>
+<section class="panel">
+<label for="level">Your current level</label>
+<select id="level" aria-label="Choose current level"></select>
+<div class="result" aria-live="polite">
+<div class="small" id="caption">XP needed to reach level 2</div>
+<div class="big" id="amount">62</div>
+<div class="next" id="nextline">Level 1 → Level 2</div>
+</div>
+</section>
+<footer>XP requirements shown for levels 1–100.</footer>
+</main>
+<script>
+const totalXP = [0, 62, 131, 208, 292, 386, 490, 605, 733, 874, 1031, 1205, 1397, 1611, 1847, 2109, 2399, 2721, 3077, 3472, 3910, 4395, 4933, 5528, 6188, 6920, 7730, 8628, 9624, 10727, 11949, 13304, 14804, 16468, 18311, 20353, 22617, 25125, 27904, 30984, 34397, 38179, 42370, 47015, 52161, 57865, 64185, 71188, 78949, 87549, 97080, 107641, 119344, 132313, 146684, 162610, 180257, 199814, 221485, 245500, 272112, 301602, 334281, 370495, 410625, 455094, 504373, 558982, 619495, 686554, 760864, 843211, 934463, 1035584, 1147640, 1271815, 1409419, 1561905, 1730881, 1918131, 2125632, 2355573, 2610382, 2892746, 3205648, 3552389, 3936628, 4362421, 4834263, 5357132, 5936547, 6578624, 7290139, 8078601, 8952333, 9920555, 10993487, 12182453, 13500000, 14857074];
+const select = document.getElementById('level');
+for(let level=1; level<=100; level++){
+  const option=document.createElement('option');
+  option.value=level;
+  option.textContent='Level '+level;
+  select.appendChild(option);
+}
+const fmt=n=>n.toLocaleString('en-US');
+function update(){
+  const level=Number(select.value);
+  if(level===100){
+    document.getElementById('caption').textContent='You have reached the current chart maximum.';
+    document.getElementById('amount').textContent='MAX';
+    document.getElementById('nextline').textContent='Level 100';
+    return;
+  }
+  const needed=totalXP[level]-totalXP[level-1];
+  document.getElementById('caption').textContent='XP needed to reach level '+(level+1);
+  document.getElementById('amount').textContent=fmt(needed);
+  document.getElementById('nextline').textContent='Level '+level+' → Level '+(level+1);
+}
+select.addEventListener('change',update);
+select.value='1';
+update();
+</script>
+</body>
+</html>
